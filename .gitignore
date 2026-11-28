@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# The SCIP index the CI scip job writes (and a local run of its index command)
+index.scip
