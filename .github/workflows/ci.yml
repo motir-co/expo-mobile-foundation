@@ -30,17 +30,14 @@ jobs:
   # configured for SCIP upload`. A pull request's run prints its skip and
   # uploads nothing: only the default branch is uploaded.
   #
-  # The index command installs from the lockfile (`npm ci`), then runs
-  # scip-typescript at the version the code graph's own indexer pins.
+  # The index is the code graph's own (MOTIR-12850): the shared workflow runs the
+  # worker's install (`npm ci` from the lockfile), build and emit in the worker's
+  # indexer image, so this job passes no index command or toolchain version.
   scip:
     name: SCIP index
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     uses: motir-co/motir-core/.github/workflows/scip-upload.yml@main
     with:
       indexer: scip-typescript
-      node-version: '22'
-      index-command: |
-        set -euo pipefail
-        npm ci
-        npx --yes @sourcegraph/scip-typescript@0.6.2 index --output index.scip
+      root: .
     secrets: inherit
